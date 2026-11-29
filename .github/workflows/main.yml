@@ -1,18 +1,21 @@
 
-name: Tailscale Connection Check
+name: Tailscale Test
 
 on:
   workflow_dispatch:
 
 jobs:
-  tailscale:
-    runs-on: ubuntu-latest
+  connect:
+    runs-on: windows-latest
 
     steps:
-      - name: Connect to Tailscale
+      - name: Connect Tailscale
         uses: tailscale/github-action@v4
         with:
           authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
 
-      - name: Check Tailscale
-        run: tailscale status
+      - name: Check Connection
+        shell: pwsh
+        run: |
+          tailscale status
+          tailscale ip -4
