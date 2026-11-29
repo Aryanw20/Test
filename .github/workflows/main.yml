@@ -1,0 +1,20 @@
+# Enable Remote Desktop
+Set-ItemProperty `
+  -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" `
+  -Name "fDenyTSConnections" `
+  -Value 0
+
+# Enable Network Level Authentication
+Set-ItemProperty `
+  -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" `
+  -Name "UserAuthentication" `
+  -Value 1
+
+# Enable Remote Desktop Firewall Rules
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+
+# Check RDP Service
+Get-Service TermService
+
+# Check RDP Port
+Get-NetTCPConnection -LocalPort 3389 -State Listen
