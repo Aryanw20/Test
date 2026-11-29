@@ -1,0 +1,16 @@
+
+# Enable Remote Desktop
+Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name "fDenyTSConnections" -Value 0
+
+# Enable NLA
+Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" -Name "UserAuthentication" -Value 1
+
+# Enable Firewall
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+
+# Start RDP Service
+Set-Service -Name TermService -StartupType Automatic
+Start-Service -Name TermService
+
+# Check RDP
+Get-Service TermService
